@@ -1,0 +1,121 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+    }
+    
+    body{
+    overflow:hidden;
+    background:black;
+    }
+    
+    .slider{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    }
+    
+    .slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1s ease;
+    }
+    
+    .slide.active{
+    opacity:1;
+    z-index:1;
+    }
+    
+    /* IMAGE PRINCIPALE */
+.bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* garde le ratio entier */
+    max-width: 90%;        /* limite la largeur sur grands écrans */
+    max-height: 90%;       /* limite la hauteur sur grands écrans */
+    display: block;
+    margin: 0 auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* centre parfaitement */
+    z-index:1;
+}
+
+/* FOND SOMBRE DYNAMIQUE */
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* semi-transparent */
+    z-index:0;
+}
+
+/* TEXTE */
+.content {
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+    max-width: 600px;
+    color: white;
+    z-index:2;
+}
+
+/* ADAPTATION MOBILE */
+@media (max-width: 768px) {
+    .content {
+        bottom: 10%;
+        left: 5%;
+        max-width: 90%;
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+}
+    
+    .content{
+    position:absolute;
+    bottom:15%;
+    left:10%;
+    color:white;
+    max-width:600px;
+    animation:fadeUp 1s ease;
+    }
+    
+    h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    }
+    
+    p{
+    font-size:1.2rem;
+    margin-bottom:30px;
+    }
+    
+    button{
+    padding:12px 35px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:black;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+    }
+    
+    button:hover{
+    background:gold;
+    }
+    
+    @keyframes fadeUp{
+    from{transform:translateY(30px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+    }
